@@ -30,7 +30,17 @@ export async function GET(){
             updatedAt: new Date().toISOString(), 
             okCount, 
             anomalies, 
-            sectors:ranked.map(({ history, ...rest }) => rest),
+            sectors: ranked.map((s) => ({
+                symbol: s.symbol,
+                name: s.name,
+                price: s.price,
+                changePercent: s.changePercent,
+                weekAgoClose: s.weekAgoClose,
+                weeklyChangePercent: s.weeklyChangePercent,
+                asOf: s.asOf,
+                anomaly: s.anomaly,
+                error: s.error,
+            })),
         },
         {status:okCount === 0 ? 502 : 200}
     )

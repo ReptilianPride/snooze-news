@@ -142,7 +142,7 @@ function Briefing({
   );
 }
 
-export default function NewsPanel({
+function NewsPanelContent({
   selection,
   sectors,
   onSelect,
@@ -156,8 +156,6 @@ export default function NewsPanel({
 
   useEffect(() => {
     let cancelled = false;
-    setData(null);
-    setError(null);
     fetchNews(selection)
       .then((d) => !cancelled && setData(d))
       .catch((e) => !cancelled && setError(e.message));
@@ -218,4 +216,12 @@ export default function NewsPanel({
       )}
     </div>
   );
+}
+
+export default function NewsPanel(props: {
+  selection: string;
+  sectors: Sector[];
+  onSelect: (s: string) => void;
+}) {
+  return <NewsPanelContent key={props.selection} {...props} />;
 }
