@@ -1,0 +1,23 @@
+The $sector sector ($symbol) $direction $change_percent% today, more than its usual daily movement.
+
+Investigation plan:
+$plan
+
+Retrieved news articles:
+$articles_list
+
+Evaluate every article above for usefulness to someone monitoring this sector. Do not assume an article is relevant just because it mentions the sector name or a related keyword. Prefer recent, sector-specific news that would be useful to someone following this sector, including policy, earnings, macro data, geopolitical events, regulatory decisions, supply chains, major business developments, or other meaningful developments.
+
+Select up to 5 of the most useful and relevant articles. The articles do not need to explain or cause the sector's price movement. If only 1 or 2 are genuinely relevant, return only those. If none are relevant, return an empty array []. Never include an article just to reach a minimum count.
+Every article you include must have sectorRelevance set to true.
+
+Respond with ONLY a JSON array, no markdown, no commentary, in this exact shape:
+[
+  {
+    "title": "...",
+    "url": "...",
+    "relevance": 0.92,
+    "sectorRelevance": true,
+    "reason": "..."
+  }
+]

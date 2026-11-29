@@ -6,6 +6,7 @@ import NewsPanel from "@/components/NewsPanel";
 import ThemeToggle from "@/components/ThemeToggle";
 import { fetchNews } from "@/lib/news-client";
 import type { MarketResponse } from "@/lib/market-types";
+import { APP_NAME, APP_VERSION } from "@/lib/app-info";
 
 export default function Page() {
   const [selection, setSelection] = useState<Selection>("ALL");
@@ -26,27 +27,33 @@ export default function Page() {
       .catch((e) => setMarketError(e.message));
   }, []);
 
+  const lastUpdatedText = lastUpdated
+    ? new Date(lastUpdated).toLocaleString("en-GB", {
+        day: "2-digit", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit",
+      })
+    : "--";
+
   return (
     <main className="flex min-h-screen flex-col bg-canvas font-sans lg:h-screen lg:overflow-hidden">
       {/* Top bar */}
-      <header className="flex items-center justify-between border-b border-line px-4 py-2">
-        <h1 className="flex items-center gap-2 text-xs font-bold tracking-widest text-ink">
-          <span className="inline-block h-2 w-2 rounded-full bg-accent" />
-          SNOOZE NEWS
-        </h1>
-        <div className="flex items-center gap-3">
-          <span className="text-[11px] uppercase tracking-wide text-muted">
-            Last updated{" "}
-            <span className="text-subtle">
-              {lastUpdated
-                ? new Date(lastUpdated).toLocaleString("en-GB", {
-                    day: "2-digit", month: "short", year: "numeric",
-                    hour: "2-digit", minute: "2-digit",
-                  })
-                : "--"}
+      <header className="border-b border-line">
+        <div className="flex items-center justify-between gap-2 px-3 py-2 sm:px-4">
+          <h1 className="flex min-w-0 items-center gap-2 text-xs font-bold tracking-widest text-ink">
+            <span className="truncate">{APP_NAME}</span>
+            <span className="shrink-0 font-mono text-[10px] font-normal text-muted">v{APP_VERSION}</span>
+          </h1>
+          <div className="flex shrink-0 items-center gap-3">
+            <span className="hidden text-[11px] uppercase tracking-wide text-muted sm:inline">
+              Updated <span className="text-subtle">{lastUpdatedText}</span>
             </span>
+            <ThemeToggle />
+          </div>
+        </div>
+        <div className="px-3 pb-1.5 sm:hidden">
+          <span className="text-[10px] uppercase tracking-wide text-muted">
+            Updated <span className="text-subtle">{lastUpdatedText}</span>
           </span>
-          <ThemeToggle />
         </div>
       </header>
 

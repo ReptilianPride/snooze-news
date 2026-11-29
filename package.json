@@ -1,17 +1,14 @@
 {
   "name": "snooze-news",
-  "version": "0.1.0",
+  "version": "0.1.10",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "ingest": "tsx --env-file=.env.local scripts/ingest"
+    "lint": "eslint"
   },
   "dependencies": {
-    "@langchain/core": "^1.2.14",
-    "@langchain/langgraph": "^1.4.18",
     "@supabase/supabase-js": "^2.118.0",
     "@vercel/analytics": "^2.0.1",
     "next": "16.3.6",
@@ -24,11 +21,9 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "dotenv": "^18.0.5",
     "eslint": "^9",
     "eslint-config-next": "16.3.6",
     "tailwindcss": "^4",
-    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

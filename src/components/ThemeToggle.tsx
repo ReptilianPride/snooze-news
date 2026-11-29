@@ -32,7 +32,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label="Toggle theme"
       title="Toggle theme"
-      className="cursor-pointer rounded-md border border-line p-1 text-subtle transition-colors hover:bg-hover hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+      className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-line text-subtle transition-colors hover:bg-hover hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
