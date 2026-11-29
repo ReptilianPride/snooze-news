@@ -6,6 +6,7 @@ import NewsPanel from "@/components/NewsPanel";
 import ThemeToggle from "@/components/ThemeToggle";
 import { fetchNews } from "@/lib/news-client";
 import type { MarketResponse } from "@/lib/market-types";
+import { APP_NAME, APP_VERSION } from "@/lib/app-info";
 
 export default function Page() {
   const [selection, setSelection] = useState<Selection>("ALL");
@@ -31,8 +32,8 @@ export default function Page() {
       {/* Top bar */}
       <header className="flex items-center justify-between border-b border-line px-4 py-2">
         <h1 className="flex items-center gap-2 text-xs font-bold tracking-widest text-ink">
-          <span className="inline-block h-2 w-2 rounded-full bg-accent" />
-          SNOOZE NEWS
+          {APP_NAME}
+          <span className="font-mono text-[10px] font-normal text-muted">v{APP_VERSION}</span>
         </h1>
         <div className="flex items-center gap-3">
           <span className="text-[11px] uppercase tracking-wide text-muted">
