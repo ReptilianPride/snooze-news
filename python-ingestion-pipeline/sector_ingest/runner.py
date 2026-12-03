@@ -13,6 +13,16 @@ from .save import SupabaseStore
 DEFAULT_SLEEP_SECONDS = 1.5
 SUCCESS_OUTCOMES = {"stories", "no_relevant_news"}
 
+def _format_duration(seconds: float) -> str:
+    whole = int(seconds)
+    hours, remainder = divmod(whole, 3600)
+    minutes, secs = divmod(remainder, 60)
+    if hours:
+        return f"{hours}h {minutes}m {secs}s"
+    if minutes:
+        return f"{minutes}m {secs}s"
+    return f"{seconds:.1f}s"
+
 
 def _failure(symbol: str, reason: str) -> dict[str, str]:
     return {"symbol": symbol, "reason": reason}
@@ -25,6 +35,7 @@ def run_ingest(
     dry_run: bool = False,
     sleep_seconds: float = DEFAULT_SLEEP_SECONDS,
 ) -> int:
+    start = time.perf_counter()
     processed = 0
     inserted = 0
     updated = 0
@@ -117,6 +128,8 @@ def run_ingest(
             except Exception as exc:  # noqa: BLE001 - never hide the main result
                 print(f"Failed to finalise ingestion run: {exc}")
 
+    elapsed = time.perf_counter() - start
+
     print("\n=== SUMMARY ===")
     print(
         {
@@ -124,6 +137,9 @@ def run_ingest(
             "articlesInserted": inserted,
             "articlesUpdated": updated,
             "failedSectors": failed_sectors,
+            "elapsedSeconds": round(elapsed, 2),
+            "elapsed": _format_duration(elapsed),
+
         }
     )
 
