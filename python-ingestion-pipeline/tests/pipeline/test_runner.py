@@ -90,6 +90,7 @@ def test_successful_run_uses_store(monkeypatch) -> None:
 
     assert exit_code == 0
     assert store.created == 1
+    assert store.created_models == ["opencode/model"]
     assert len(store.saved) == 1
     assert store.finished[0]["sectors_processed"] == 1
     assert store.finished[0]["articles_inserted"] == 1

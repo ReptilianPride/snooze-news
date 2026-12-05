@@ -107,11 +107,13 @@ class FakeStore:
     def __init__(self, *, counts: dict[str, int] | None = None) -> None:
         self.counts = counts or {"inserted": 1, "updated": 0}
         self.created = 0
+        self.created_models: list[str | None] = []
         self.finished: list[dict[str, Any]] = []
         self.saved: list[SectorResult] = []
 
-    def create_run(self) -> str | None:
+    def create_run(self, model: str | None = None) -> str | None:
         self.created += 1
+        self.created_models.append(model)
         return "run-1"
 
     def finish_run(self, run_id: str | None, **kwargs: Any) -> None:

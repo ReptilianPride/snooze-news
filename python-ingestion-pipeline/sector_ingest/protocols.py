@@ -27,7 +27,7 @@ class NewsSearch(Protocol):
 class ResultStore(Protocol):
     """Persistence operations used by the ingestion runner."""
 
-    def create_run(self) -> str | None: ...
+    def create_run(self, model: str | None = None) -> str | None: ...
 
     def finish_run(
         self,

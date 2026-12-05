@@ -43,6 +43,11 @@ class _RunState:
         self.failed_sectors.append({"symbol": symbol, "reason": reason})
 
 
+def _model_name(settings: Settings) -> str:
+    """Return the provider/model identifier recorded for each run."""
+    return f"{settings.opencode_provider_id}/{settings.opencode_model_id}"
+
+
 def _build_graph(settings: Settings) -> GraphInvoker:
     llm = LLMClient(settings)
     news_client = NewsDataClient(settings.newsdata_api_key)
@@ -167,7 +172,7 @@ def run_ingest(
     try:
         if not dry_run:
             store = SupabaseStore(settings)
-            run_id = store.create_run()
+            run_id = store.create_run(_model_name(settings))
 
         graph = _build_graph(settings)
         sectors = _select_sectors(only)

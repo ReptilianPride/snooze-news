@@ -40,9 +40,12 @@ class SupabaseStore:
             )
         self.client = client
 
-    def create_run(self) -> str | None:
+    def create_run(self, model: str | None = None) -> str | None:
         """Create an ingestion run row and return its id."""
-        response = self.client.table("ingestion_runs").insert({}, default_to_null=False).execute()
+        payload = {"model": model} if model is not None else {}
+        response = (
+            self.client.table("ingestion_runs").insert(payload, default_to_null=False).execute()
+        )
         row = _first_row(response)
         return str(row["id"]) if row and row.get("id") is not None else None
 

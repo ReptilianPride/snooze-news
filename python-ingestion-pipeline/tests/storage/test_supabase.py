@@ -119,11 +119,12 @@ def _result(stories: list[dict[str, Any]] | None = None) -> SectorResult:
 
 def test_create_run_returns_id() -> None:
     client = FakeClient(inserted_rows=[{"id": "run-1"}])
-    assert _store(client).create_run() == "run-1"
+    assert _store(client).create_run("opencode/model") == "run-1"
 
     call = client.executed[0]
     assert call["table"] == "ingestion_runs"
     assert call["action"] == "insert"
+    assert call["payload"] == {"model": "opencode/model"}
     assert call["kwargs"]["default_to_null"] is False
 
 
