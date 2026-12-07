@@ -24,6 +24,10 @@ sector_ingest/
     mapping.py, supabase.py
 tests/
   domain/, clients/, pipeline/, storage/, test_cli.py, test_config.py
+tools/
+  prompt/             # editable prompt copies for tools/prompt_lab.py
+  response/           # timestamped run folders (gitignored)
+  prompt_lab.py, README.md
 ```
 
 Do not add `src/` unless the package is published or consumed externally.
@@ -100,6 +104,9 @@ Do not add feature packages for the single existing workflow.
 - Add regression tests for every bug fix.
 - Keep tests organised to mirror `sector_ingest/`.
 - Target at least 85% overall coverage; higher for pure domain modules.
+- Prompt iteration lives in `tools/`; its tests use fakes and must not call
+  live APIs. Keep `tools/prompt/` copies in sync with the package templates
+  unless a change is intentionally under evaluation.
 
 ## Dependencies and Configuration
 

@@ -28,6 +28,8 @@ python -m sector_ingest XLK --dry-run
 
 `--dry-run` runs the full investigation but skips all Supabase writes.
 
+For iterating on individual prompts, see `tools/README.md`.
+
 ## Tests and quality checks
 
 ```bash

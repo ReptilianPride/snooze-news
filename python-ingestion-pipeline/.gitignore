@@ -11,3 +11,5 @@ dist/
 *.egg-info/
 .env.local
 .env
+tools/response/*
+!tools/response/.gitkeep

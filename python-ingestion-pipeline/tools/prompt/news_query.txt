@@ -1,0 +1,16 @@
+Today's date is $today. The $sector sector ($symbol) $direction $change_percent% today, more than its usual daily movement.
+
+Investigation plan for context:
+$plan
+
+Your job: come up with $number_of_queries news search queries most likely to surface the real-world reason for this move. The news must be from the last 48 hours. Each query must come from a DIFFERENT angle, chosen from:
+- macro data or interest rates (jobs, inflation, Fed, yields)
+- policy, tariffs or regulation
+- sector-wide business news (orders, demand, supply chain, major company earnings)
+- a stock market wrap (e.g. "stocks close Dow industrials")
+- geopolitical events or disasters
+
+Each query should be short (2-4 plain words) and describe a single concept or event, not a company name paired with a jargon term, and not multiple entities joined together (e.g. prefer "industrial tariffs" over "Caterpillar Honeywell earnings guidance").
+
+Respond with ONLY a JSON array of exactly $number_of_queries strings, no markdown, no commentary. Example:
+["industrial sector tariffs", "manufacturing PMI report"]
